@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | RegPro</title>
-  <meta name="description" content="Get in touch with RegPro. Start your company registration or ask us anything." />
+  <title>Contact | Daniel Ayodele — AWS Cloud Engineer</title>
+  <meta name="description" content="Get in touch with Daniel Ayodele — AWS Cloud Engineer and Cybersecurity Enthusiast." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -15,31 +15,34 @@
 
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar" id="navbar">
-    <div class="nav-container">
+    <div class="nav-container container">
       <a href="index.html" class="nav-logo">
-        <i class="fas fa-building-columns"></i>
-        <span>RegPro</span>
+        <img src="assets/logo.png" alt="Daniel Ayodele" class="nav-logo-img" />
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#services">Services</a></li>
-        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li><a href="index.html#about">About</a></li>
         <li><a href="contact.html" class="nav-active">Contact</a></li>
       </ul>
-      <a href="contact.html" class="btn-nav">Get Started</a>
-      <button class="hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <!-- ===== PAGE HERO ===== -->
   <section class="page-hero">
-    <div class="page-hero-inner">
-      <span class="tag">Get In Touch</span>
-      <h1>Let's Start Your<br /><em>Registration Journey</em></h1>
-      <p>Fill in the form and a specialist will respond within 2 business hours.</p>
+    <div class="container page-hero-inner">
+      <span class="tag"><i class="fas fa-envelope"></i> Get In Touch</span>
+      <h1>Let's <span class="gradient-text">Connect</span></h1>
+      <p>Have a project idea, collaboration proposal, or just want to talk cloud and security? I'd love to hear from you.</p>
     </div>
   </section>
 
@@ -49,8 +52,8 @@
 
       <!-- Form -->
       <div class="form-wrap">
-        <h2>Send Us a Message</h2>
-        <p class="form-intro">We'll reply by email or WhatsApp — whichever you prefer.</p>
+        <h2>Send a Message</h2>
+        <p class="form-intro">I'll get back to you within 24 hours.</p>
 
         <form id="contactForm" novalidate>
 
@@ -62,7 +65,7 @@
             </div>
             <div class="form-group">
               <label for="lastName">Last Name <span class="req">*</span></label>
-              <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+              <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
               <span class="err" id="lastNameErr"></span>
             </div>
           </div>
@@ -74,47 +77,27 @@
           </div>
 
           <div class="form-group">
-            <label for="phone">Phone / WhatsApp Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="+44 7700 000000" />
-          </div>
-
-          <div class="form-group">
-            <label for="service">Service Required <span class="req">*</span></label>
-            <select id="service" name="service" required>
-              <option value="" disabled selected>Select a service…</option>
-              <option value="sole-trader">Sole Trader Registration</option>
-              <option value="limited-company">Limited Company Registration</option>
-              <option value="partnership">Partnership Registration</option>
-              <option value="overseas">Overseas Company (UK Branch)</option>
-              <option value="other">Other / General Enquiry</option>
+            <label for="topic">Topic <span class="req">*</span></label>
+            <select id="topic" name="topic" required>
+              <option value="" disabled selected>Select a topic…</option>
+              <option value="aws-project">AWS Cloud Project</option>
+              <option value="cybersecurity">Cybersecurity Collaboration</option>
+              <option value="devops">DevOps / Automation</option>
+              <option value="blog">Blog / Content</option>
+              <option value="hiring">Hiring / Opportunity</option>
+              <option value="other">Other</option>
             </select>
-            <span class="err" id="serviceErr"></span>
-          </div>
-
-          <div class="form-group">
-            <label>Preferred Contact Method</label>
-            <div class="radio-row">
-              <label class="radio-opt"><input type="radio" name="contact" value="email" checked /> Email</label>
-              <label class="radio-opt"><input type="radio" name="contact" value="whatsapp" /> WhatsApp</label>
-              <label class="radio-opt"><input type="radio" name="contact" value="phone" /> Phone Call</label>
-            </div>
+            <span class="err" id="topicErr"></span>
           </div>
 
           <div class="form-group">
             <label for="message">Message <span class="req">*</span></label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell us about your business and what you need…" required></textarea>
+            <textarea id="message" name="message" rows="6" placeholder="Tell me about your project, idea, or question…" required></textarea>
             <span class="err" id="messageErr"></span>
           </div>
 
-          <div class="form-group">
-            <label class="checkbox-opt">
-              <input type="checkbox" id="consent" name="consent" required />
-              I agree to be contacted by RegPro regarding my enquiry. <span class="req">*</span>
-            </label>
-            <span class="err" id="consentErr"></span>
-          </div>
-
           <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <i class="fas fa-paper-plane"></i>
             <span id="btnText">Send Message</span>
             <i class="fas fa-circle-notch fa-spin hidden" id="btnSpinner"></i>
           </button>
@@ -124,7 +107,7 @@
         <div class="form-success hidden" id="formSuccess">
           <i class="fas fa-circle-check"></i>
           <h3>Message Sent!</h3>
-          <p>Thank you for reaching out. We'll be in touch within 2 business hours.</p>
+          <p>Thanks for reaching out. I'll reply within 24 hours.</p>
           <a href="index.html" class="btn btn-ghost">Back to Home</a>
         </div>
       </div>
@@ -136,49 +119,50 @@
           <h3>Contact Details</h3>
           <div class="info-row">
             <div class="info-ico"><i class="fas fa-envelope"></i></div>
-            <div><strong>Email</strong><a href="mailto:hello@regpro.co.uk">hello@regpro.co.uk</a></div>
-          </div>
-          <div class="info-row">
-            <div class="info-ico"><i class="fas fa-phone"></i></div>
-            <div><strong>Phone</strong><a href="tel:+447700900000">+44 7700 900000</a></div>
-          </div>
-          <div class="info-row">
-            <div class="info-ico wa-ico"><i class="fab fa-whatsapp"></i></div>
             <div>
-              <strong>WhatsApp</strong>
-              <a href="https://wa.me/447700900000?text=Hello%20RegPro%2C%20I%27d%20like%20to%20enquire%20about%20company%20registration." target="_blank" rel="noopener">Message us directly</a>
+              <strong>Email</strong>
+              <a href="mailto:ayodeledaniel0240@gmail.com">ayodeledaniel0240@gmail.com</a>
             </div>
           </div>
           <div class="info-row">
-            <div class="info-ico"><i class="fas fa-clock"></i></div>
-            <div><strong>Hours</strong><span>Mon – Fri: 9am – 6pm GMT</span></div>
+            <div class="info-ico whatsapp-ico"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/2349039062561?text=Hi%20Daniel!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">+234 903 906 2561</a>
+            </div>
+          </div>
+            <div>
+              <strong>LinkedIn</strong>
+              <a href="https://www.linkedin.com/in/danielayodele0420/" target="_blank" rel="noopener">linkedin.com/in/danielayodele0420</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico github-ico"><i class="fab fa-github"></i></div>
+            <div>
+              <strong>GitHub</strong>
+              <a href="https://github.com/temi-Dee" target="_blank" rel="noopener">github.com/temi-Dee</a>
+            </div>
           </div>
         </div>
 
-        <div class="wa-card">
-          <div class="wa-card-icon"><i class="fab fa-whatsapp"></i></div>
-          <h3>Prefer WhatsApp?</h3>
-          <p>Chat with a registration specialist right now — no waiting, no forms.</p>
-          <a href="https://wa.me/447700900000?text=Hello%20RegPro%2C%20I%27d%20like%20to%20enquire%20about%20company%20registration."
-             target="_blank" rel="noopener" class="btn btn-wa btn-block">
-            <i class="fab fa-whatsapp"></i> Open WhatsApp Chat
-          </a>
+        <div class="availability-card">
+          <div class="avail-dot"></div>
+          <div>
+            <strong>Available for Opportunities</strong>
+            <p>Open to cloud engineering roles, freelance projects, and cybersecurity collaborations.</p>
+          </div>
         </div>
 
         <div class="info-card">
-          <h3>Quick Answers</h3>
-          <div class="faq-item">
-            <strong>How long does registration take?</strong>
-            <p>Most limited companies are registered within 24–48 hours of submitting documents.</p>
-          </div>
-          <div class="faq-item">
-            <strong>What documents do I need?</strong>
-            <p>A valid ID, proof of address, and details of directors and shareholders.</p>
-          </div>
-          <div class="faq-item">
-            <strong>Do you offer ongoing support?</strong>
-            <p>Yes — we offer annual confirmation statement filing and company secretarial services.</p>
-          </div>
+          <h3>What I Can Help With</h3>
+          <ul class="help-list">
+            <li><i class="fab fa-aws"></i> AWS Architecture &amp; Consulting</li>
+            <li><i class="fas fa-shield-halved"></i> Cloud Security Reviews</li>
+            <li><i class="fas fa-infinity"></i> DevOps Pipeline Setup</li>
+            <li><i class="fas fa-code"></i> Infrastructure as Code (Terraform)</li>
+            <li><i class="fas fa-pen-nib"></i> Technical Writing &amp; Tutorials</li>
+            <li><i class="fas fa-chalkboard-teacher"></i> Mentorship &amp; Guidance</li>
+          </ul>
         </div>
 
       </aside>
@@ -187,54 +171,45 @@
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container footer-grid">
+    <div class="container footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="nav-logo">
-          <i class="fas fa-building-columns"></i><span>RegPro</span>
+          <img src="assets/logo.png" alt="Daniel Ayodele" class="nav-logo-img" />
         </a>
-        <p>Professional company registration services for entrepreneurs and businesses across the UK.</p>
-        <div class="socials">
-          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
-          <a href="https://wa.me/447700900000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        </div>
+        <p>AWS Cloud Engineer &amp; Cybersecurity Enthusiast building secure, scalable cloud solutions.</p>
       </div>
-      <div class="footer-col">
-        <h4>Services</h4>
+      <div class="footer-nav">
+        <h4>Quick Links</h4>
         <ul>
-          <li><a href="index.html#services">Sole Trader</a></li>
-          <li><a href="index.html#services">Limited Company</a></li>
-          <li><a href="index.html#services">Partnership</a></li>
-          <li><a href="index.html#services">Overseas Company</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="index.html#about">About Us</a></li>
-          <li><a href="index.html#process">How It Works</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#cybersecurity">Cybersecurity</a></li>
+          <li><a href="index.html#labs">AWS Labs</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Get In Touch</h4>
-        <p><i class="fas fa-envelope"></i> hello@regpro.co.uk</p>
-        <p><i class="fas fa-phone"></i> +44 7700 900000</p>
-        <p><i class="fab fa-whatsapp"></i> WhatsApp available</p>
+      <div class="footer-connect">
+        <h4>Connect</h4>
+        <div class="footer-socials">
+          <a href="https://github.com/temi-Dee" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/danielayodele0420/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:ayodeledaniel0240@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 RegPro. All rights reserved. Registered in England &amp; Wales.</p>
+    <div class="footer-bottom container">
+      <p>&copy; 2026 Daniel Ayodele | AWS Cloud Engineer &amp; Cybersecurity Enthusiast</p>
+      <div class="footer-links">
+        <a href="https://github.com/temi-Dee" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/danielayodele0420/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
-  <!-- ===== WHATSAPP FLOAT ===== -->
-  <a href="https://wa.me/447700900000?text=Hello%20RegPro%2C%20I%27d%20like%20to%20enquire%20about%20company%20registration."
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/2349039062561?text=Hi%20Daniel!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
      class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
-    <span class="wa-tooltip">Chat with us!</span>
+    <span class="wa-tooltip">Chat on WhatsApp</span>
   </a>
 
   <script src="js/main.js"></script>
-</body>
-</html>
