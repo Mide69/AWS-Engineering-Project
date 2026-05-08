@@ -124,6 +124,85 @@ button, input, textarea, select { font: inherit; }
 .hamburger.is-open span:nth-child(2) { opacity: 0; width: 0; }
 .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* ===== NAV TAGLINE ===== */
+.nav-tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.nav-tagline-sep {
+  color: var(--aws);
+  opacity: 0.5;
+  font-size: 0.65rem;
+}
+
+@media (max-width: 768px) {
+  .nav-tagline { display: none; }
+}
+
+/* ===== BADGE — high contrast ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 153, 0, 0.18);
+  border: 1px solid rgba(255, 153, 0, 0.4);
+  color: #fff9e6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== HERO SUBHEADING — overflow fix ===== */
+.hero-sub {
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+  color: var(--muted);
+  max-width: 100%;
+  width: 100%;
+  margin-bottom: 1.75rem;
+  line-height: 1.75;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding-right: 0;
+}
+
+/* ===== HERO SOCIAL PROOF ICONS ===== */
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.hero-socials a:hover { color: var(--aws); border-color: rgba(255,153,0,0.35); }
+.hero-socials a i { font-size: 0.9rem; }
+
 /* ===== HERO ===== */
 .hero {
   position: relative;
@@ -155,29 +234,26 @@ button, input, textarea, select { font: inherit; }
   position: relative;
   z-index: 1;
   max-width: 680px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  background: rgba(255, 153, 0, 0.12);
-  border: 1px solid rgba(255, 153, 0, 0.25);
-  color: var(--aws);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   font-weight: 700;
-  line-height: 1.1;
-  margin: 0 0 1.2rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.hero p, .hero-sub {
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  color: var(--muted);
+  max-width: 100%;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .gradient-text {
@@ -185,13 +261,6 @@ button, input, textarea, select { font: inherit; }
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.hero p {
-  font-size: 1.05rem;
-  color: var(--muted);
-  max-width: 34rem;
-  margin-bottom: 2rem;
 }
 
 .hero-btns {
@@ -2183,8 +2252,9 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
 
 @media (max-width: 480px) {
   .nav-logo-img { height: 52px; }
-  .hero h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
-  .section-head h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+  .hero h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .hero p, .hero-sub { font-size: 0.85rem; line-height: 1.7; }
+  .section-head h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
   .about-avatar { width: 150px; height: 150px; }
   .socials-row { gap: 0.5rem; }
   .social-btn { padding: 0.5rem 0.9rem; font-size: 0.8rem; }
@@ -2192,4 +2262,18 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
   .blog-tab { padding: 0.45rem 0.85rem; font-size: 0.78rem; }
   .footer-inner { gap: 1.5rem; }
   .not-found-code { font-size: clamp(4rem, 20vw, 6rem); }
+  .hero-socials a { font-size: 0.75rem; padding: 0.3rem 0.7rem; }
+  .hero-btns .btn { width: 100%; justify-content: center; }
+  .badge { font-size: 0.72rem; padding: 0.35rem 0.75rem; }
+  .container { width: calc(100% - 1.5rem); }
+}
+
+@media (max-width: 375px) {
+  .hero h1 { font-size: 1.6rem; }
+  .hero p, .hero-sub { font-size: 0.82rem; }
+  .badge { font-size: 0.68rem; letter-spacing: 0.03em; }
+  .hero-socials { gap: 0.5rem; }
+  .hero-socials a { font-size: 0.72rem; padding: 0.28rem 0.6rem; }
+  .nav-logo-img { height: 44px; }
+  .section { padding: 2.5rem 0; }
 }
