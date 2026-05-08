@@ -100,18 +100,22 @@ button, input, textarea, select { font: inherit; }
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  background: none;
-  border: none;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
   cursor: pointer;
-  padding: 6px;
-  z-index: 200;
+  padding: 8px 10px;
+  z-index: 300;
   flex-shrink: 0;
+  width: 40px;
+  height: 40px;
 }
 
 .hamburger span {
   display: block;
-  width: 24px;
+  width: 22px;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
@@ -2151,14 +2155,17 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
   .nav-container {
     flex-wrap: nowrap;
     padding: 0.5rem 0;
-    position: relative;
   }
 
-  .hamburger { display: flex; }
+  .hamburger {
+    display: flex;
+    position: relative;
+    z-index: 300;
+  }
 
-  /* Floating isolated overlay — not inline below the bar */
+  /* Slide-in panel from right — always in DOM, toggled via visibility + transform */
   .nav-links {
-    display: none;
+    visibility: hidden;
     position: fixed;
     top: 0;
     right: 0;
@@ -2169,30 +2176,38 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     padding: 5rem 0 2rem;
     margin: 0;
     list-style: none;
-    background: rgba(6, 11, 24, 0.97);
+    background: rgba(6, 11, 24, 0.98);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-left: 1px solid var(--glass-border);
-    z-index: 150;
-    box-shadow: -8px 0 40px rgba(0,0,0,0.5);
+    z-index: 250;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.6);
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, visibility 0.3s ease;
     overflow-y: auto;
+    display: flex;
   }
 
   .nav-links.open {
-    display: flex;
+    visibility: visible;
     transform: translateX(0);
   }
 
-  /* Dim overlay behind the menu */
-  .nav-links.open::before {
+  /* Dim backdrop behind the panel */
+  .nav-links::before {
     content: '';
     position: fixed;
     inset: 0;
     right: min(280px, 80vw);
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0);
+    transition: background 0.3s ease;
+    pointer-events: none;
     z-index: -1;
+  }
+
+  .nav-links.open::before {
+    background: rgba(0,0,0,0.55);
+    pointer-events: auto;
   }
 
   .nav-links li {
@@ -2214,9 +2229,9 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     background: rgba(255,153,0,0.06);
   }
 
-  /* Light mode overlay */
+  /* Light mode panel */
   body.light .nav-links {
-    background: rgba(240,244,248,0.98);
+    background: rgba(240,244,248,0.99);
     border-left-color: rgba(0,0,0,0.1);
   }
 
