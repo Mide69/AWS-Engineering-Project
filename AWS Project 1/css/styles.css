@@ -45,8 +45,8 @@ button, input, textarea, select { font: inherit; }
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(6, 11, 24, 0.7);
+  z-index: 999;
+  background: rgba(6, 11, 24, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--glass-border);
@@ -102,17 +102,17 @@ button, input, textarea, select { font: inherit; }
   justify-content: center;
   align-items: center;
   gap: 5px;
-  background: rgba(255, 153, 0, 0.15);
-  border: 1.5px solid rgba(255, 153, 0, 0.5);
+  background: rgba(255, 153, 0, 0.2);
+  border: 2px solid rgba(255, 153, 0, 0.8);
   border-radius: 10px;
   cursor: pointer;
   padding: 8px 10px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  /* Always on top of everything */
   position: relative;
-  z-index: 400;
+  z-index: 1001;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hamburger span {
@@ -123,6 +123,7 @@ button, input, textarea, select { font: inherit; }
   border-radius: 3px;
   transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
   transform-origin: center;
+  pointer-events: none;
 }
 
 /* X state */
@@ -219,6 +220,7 @@ button, input, textarea, select { font: inherit; }
   gap: 3rem;
   padding: 5rem 0;
   overflow: hidden;
+  isolation: auto;
 }
 
 .hero-bg {
@@ -1554,6 +1556,8 @@ body.light .muted { color: #475569; }
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  position: relative;
+  z-index: 1001;
 }
 
 .theme-toggle {
@@ -2154,7 +2158,7 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
   /* ── Navbar ── */
   .navbar {
     position: sticky;
-    z-index: 100;
+    z-index: 999;
   }
 
   .nav-container {
@@ -2162,19 +2166,17 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     padding: 0.5rem 0;
   }
 
-  /* Show hamburger on mobile */
+  /* Show hamburger */
   .hamburger {
     display: flex;
+    z-index: 1001;
   }
 
-  /* When menu is open, fix the hamburger so it floats above the panel */
+  /* X stays in navbar — no fixed positioning needed */
   .hamburger.is-open {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 400;
-    background: rgba(255, 153, 0, 0.2);
-    border-color: rgba(255, 153, 0, 0.7);
+    background: rgba(255, 153, 0, 0.25);
+    border-color: #ff9900;
+    z-index: 1001;
   }
 
   /* Slide-in panel */
@@ -2194,8 +2196,8 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-left: 1px solid rgba(255,153,0,0.2);
-    z-index: 350;
-    box-shadow: -8px 0 40px rgba(0,0,0,0.7);
+    z-index: 1000;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.8);
     transform: translateX(100%);
     transition: transform 0.3s ease, visibility 0.3s ease;
     overflow-y: auto;
@@ -2224,9 +2226,7 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     pointer-events: auto;
   }
 
-  .nav-links li {
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
+  .nav-links li { border-bottom: 1px solid rgba(255,255,255,0.06); }
 
   .nav-links a {
     display: block;
