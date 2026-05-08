@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ── Light / Dark mode toggle ───────────────────────────────
+  // ── Light / Dark mode toggle ──────────────────────────────
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon   = document.getElementById('themeIcon');
 
@@ -14,85 +14,122 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Apply saved preference on load
   applyTheme(localStorage.getItem('theme') || 'dark');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
-      const isLight = document.body.classList.contains('light');
-      const next = isLight ? 'dark' : 'light';
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
       localStorage.setItem('theme', next);
       applyTheme(next);
     });
   }
 
-  // ── Hamburger menu ──────────────────────────────────────────
+  // ── Hamburger menu (X toggle + overlay) ──────────────────
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');
 
+  function openMenu() {
+    navLinks.classList.add('open');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
   if (hamburger && navLinks) {
-    hamburger.addEventListener('click', function () {
-      const isOpen = navLinks.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      navLinks.classList.contains('open') ? closeMenu() : openMenu();
     });
 
     navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMenu);
     });
 
-    // Close on outside click
     document.addEventListener('click', function (e) {
-      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
-        navLinks.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
+      if (navLinks.classList.contains('open') &&
+          !navLinks.contains(e.target) &&
+          !hamburger.contains(e.target)) {
+        closeMenu();
       }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
-  // ── Navbar scroll shadow ────────────────────────────────────
+  // ── Navbar scroll shadow ──────────────────────────────────
   const navbar = document.getElementById('navbar');
   if (navbar) {
     window.addEventListener('scroll', function () {
       navbar.style.boxShadow = window.scrollY > 20
         ? '0 4px 30px rgba(0,0,0,0.5)'
         : 'none';
+    }, { passive: true });
+  }
+
+  // ── Active nav link on scroll (IntersectionObserver) ─────
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-links a[href*="#"]');
+
+  function setActiveLink(id) {
+    navItems.forEach(function (a) {
+      const href = a.getAttribute('href');
+      // Match both "#id" and "index.html#id"
+      const isMatch = href === '#' + id || href.endsWith('#' + id);
+      a.classList.toggle('nav-active', isMatch);
     });
   }
 
-  // ── Blog search ────────────────────────────────────────────
+  if (sections.length && navItems.length) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          setActiveLink(entry.target.id);
+        }
+      });
+    }, {
+      rootMargin: '-30% 0px -60% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+
+  // ── Blog search ───────────────────────────────────────────
   const searchInput = document.getElementById('blogSearch');
   const searchClear = document.getElementById('searchClear');
   const searchCount = document.getElementById('searchCount');
   const allPosts    = document.querySelectorAll('#blogPostsGrid .blog-card');
+  const emptyMsg    = document.getElementById('blogEmpty');
 
   function runSearch(query) {
     const q = query.toLowerCase().trim();
     let visible = 0;
 
     allPosts.forEach(function (card) {
-      const text = card.innerText.toLowerCase();
-      const match = !q || text.includes(q);
+      const match = !q || card.innerText.toLowerCase().includes(q);
       card.style.display = match ? '' : 'none';
       if (match) visible++;
     });
 
-    if (searchCount) {
-      searchCount.textContent = q ? visible + ' result' + (visible !== 1 ? 's' : '') : '';
-    }
-    if (searchClear) {
-      searchClear.classList.toggle('hidden', !q);
-    }
-    if (emptyMsg) {
-      emptyMsg.classList.toggle('hidden', visible > 0);
-    }
+    if (searchCount) searchCount.textContent = q ? visible + ' result' + (visible !== 1 ? 's' : '') : '';
+    if (searchClear) searchClear.classList.toggle('hidden', !q);
+    if (emptyMsg)    emptyMsg.classList.toggle('hidden', visible > 0);
   }
 
   if (searchInput) {
     searchInput.addEventListener('input', function () {
-      // Reset tab active state to "All" when searching
       tabs.forEach(function (t) { t.classList.remove('active'); });
       const allTab = document.querySelector('.blog-tab[data-filter="all"]');
       if (allTab) allTab.classList.add('active');
@@ -109,10 +146,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ── Blog category tabs ─────────────────────────────────────
-  const tabs      = document.querySelectorAll('.blog-tab');
-  const posts     = document.querySelectorAll('#blogPostsGrid .blog-card');
-  const emptyMsg  = document.getElementById('blogEmpty');
+  // ── Blog category tabs ────────────────────────────────────
+  const tabs  = document.querySelectorAll('.blog-tab');
+  const posts = document.querySelectorAll('#blogPostsGrid .blog-card');
 
   if (tabs.length) {
     tabs.forEach(function (tab) {
@@ -120,13 +156,12 @@ document.addEventListener('DOMContentLoaded', function () {
         tabs.forEach(function (t) { t.classList.remove('active'); });
         tab.classList.add('active');
 
+        if (searchInput) searchInput.value = '';
+        if (searchClear) searchClear.classList.add('hidden');
+        if (searchCount) searchCount.textContent = '';
+
         const filter = tab.dataset.filter;
         let visible = 0;
-
-        // Clear search when switching tabs
-        if (searchInput) { searchInput.value = ''; }
-        if (searchClear) { searchClear.classList.add('hidden'); }
-        if (searchCount) { searchCount.textContent = ''; }
 
         posts.forEach(function (post) {
           const match = filter === 'all' || post.dataset.category === filter;
@@ -134,14 +169,12 @@ document.addEventListener('DOMContentLoaded', function () {
           if (match) visible++;
         });
 
-        if (emptyMsg) {
-          emptyMsg.classList.toggle('hidden', visible > 0);
-        }
+        if (emptyMsg) emptyMsg.classList.toggle('hidden', visible > 0);
       });
     });
   }
 
-  // ── Contact form ────────────────────────────────────────────
+  // ── Contact form ──────────────────────────────────────────
   const form        = document.getElementById('contactForm');
   const formSuccess = document.getElementById('formSuccess');
 
@@ -174,17 +207,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const message   = (document.getElementById('message')   || {}).value?.trim() || '';
 
     let valid = true;
-
     if (!firstName) { showErr('firstNameErr', 'First name is required.'); valid = false; }
     if (!lastName)  { showErr('lastNameErr',  'Last name is required.');  valid = false; }
-    if (!email)          { showErr('emailErr', 'Email is required.');          valid = false; }
-    else if (!isValidEmail(email)) { showErr('emailErr', 'Enter a valid email.'); valid = false; }
+    if (!email)                    { showErr('emailErr', 'Email is required.');      valid = false; }
+    else if (!isValidEmail(email)) { showErr('emailErr', 'Enter a valid email.');    valid = false; }
     if (!topic)   { showErr('topicErr',   'Please select a topic.');   valid = false; }
     if (!message) { showErr('messageErr', 'Message cannot be empty.'); valid = false; }
-
     if (!valid) return;
 
-    // Build mailto and show success
     const subject = encodeURIComponent('Portfolio Contact: ' + topic + ' from ' + firstName + ' ' + lastName);
     const body    = encodeURIComponent(
       'Name: ' + firstName + ' ' + lastName +
@@ -193,10 +223,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '\n\nMessage:\n' + message
     );
 
-    // Open email
     window.open('mailto:ayodeledaniel0240@gmail.com?subject=' + subject + '&body=' + body);
 
-    // Open WhatsApp
     const waText = encodeURIComponent(
       'Hi Daniel! I reached out via your portfolio.' +
       '\n\nName: ' + firstName + ' ' + lastName +
