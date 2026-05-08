@@ -82,11 +82,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const navItems = document.querySelectorAll('.nav-links a[href*="#"]');
 
   function setActiveLink(id) {
+    // Ensure only ONE active link at a time
+    navItems.forEach(function (a) {
+      a.classList.remove('nav-active');
+    });
+
     navItems.forEach(function (a) {
       const href = a.getAttribute('href');
-      // Match both "#id" and "index.html#id"
       const isMatch = href === '#' + id || href.endsWith('#' + id);
-      a.classList.toggle('nav-active', isMatch);
+      if (isMatch) a.classList.add('nav-active');
     });
   }
 
