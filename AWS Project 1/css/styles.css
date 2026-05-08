@@ -21,6 +21,8 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: 'Inter', sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -43,10 +45,9 @@ button, input, textarea, select { font: inherit; }
 
 /* ===== NAVBAR ===== */
 .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 999;
-  background: rgba(6, 11, 24, 0.85);
+  position: relative;
+  z-index: 10000;
+  background: rgba(6, 11, 24, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--glass-border);
@@ -80,6 +81,8 @@ button, input, textarea, select { font: inherit; }
 
 .nav-links {
   display: flex;
+  position: relative;
+  z-index: 9999;
   align-items: center;
   gap: 1.5rem;
   list-style: none;
@@ -103,7 +106,7 @@ button, input, textarea, select { font: inherit; }
   align-items: center;
   gap: 5px;
   background: rgba(255, 153, 0, 0.2);
-  border: 2px solid rgba(255, 153, 0, 0.8);
+  border: 2px solid #ff9900;
   border-radius: 10px;
   cursor: pointer;
   padding: 8px 10px;
@@ -111,7 +114,7 @@ button, input, textarea, select { font: inherit; }
   height: 44px;
   flex-shrink: 0;
   position: relative;
-  z-index: 1001;
+  z-index: 10000;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -219,8 +222,6 @@ button, input, textarea, select { font: inherit; }
   align-items: center;
   gap: 3rem;
   padding: 5rem 0;
-  overflow: hidden;
-  isolation: auto;
 }
 
 .hero-bg {
@@ -1556,8 +1557,6 @@ body.light .muted { color: #475569; }
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  position: relative;
-  z-index: 1001;
 }
 
 .theme-toggle {
@@ -2155,10 +2154,10 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
 }
 
 @media (max-width: 768px) {
-  /* ── Navbar ── */
+  /* Navbar sticky on mobile */
   .navbar {
     position: sticky;
-    z-index: 999;
+    top: 0;
   }
 
   .nav-container {
@@ -2169,44 +2168,32 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
   /* Show hamburger */
   .hamburger {
     display: flex;
-    z-index: 1001;
   }
 
-  /* X stays in navbar — no fixed positioning needed */
-  .hamburger.is-open {
-    background: rgba(255, 153, 0, 0.25);
-    border-color: #ff9900;
-    z-index: 1001;
-  }
-
-  /* Slide-in panel */
+  /* Slide-in panel — right: -100% hidden, right: 0 open */
   .nav-links {
-    visibility: hidden;
     position: fixed;
     top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(280px, 80vw);
+    right: -100%;
+    height: 100vh;
+    width: 75%;
+    max-width: 300px;
     flex-direction: column;
     gap: 0;
     padding: 5rem 0 2rem;
     margin: 0;
     list-style: none;
-    background: rgba(6, 11, 24, 0.98);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-left: 1px solid rgba(255,153,0,0.2);
-    z-index: 1000;
+    background: #0b1020;
+    z-index: 9999;
     box-shadow: -8px 0 40px rgba(0,0,0,0.8);
-    transform: translateX(100%);
-    transition: transform 0.3s ease, visibility 0.3s ease;
+    transition: right 0.3s ease;
     overflow-y: auto;
     display: flex;
   }
 
-  .nav-links.open {
-    visibility: visible;
-    transform: translateX(0);
+.nav-links.open {
+    right: 0;
+    z-index: 99999;
   }
 
   /* Dim backdrop */
@@ -2214,7 +2201,7 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     content: '';
     position: fixed;
     inset: 0;
-    right: min(280px, 80vw);
+    right: 75%;
     background: rgba(0,0,0,0);
     transition: background 0.3s ease;
     pointer-events: none;
@@ -2233,19 +2220,18 @@ body.light .code-block { background: rgba(15,23,42,0.85); }
     padding: 1rem 1.75rem;
     font-size: 1rem;
     font-weight: 500;
-    color: var(--muted);
+    color: #8892a4;
     transition: color 0.2s, background 0.2s;
   }
 
   .nav-links a:hover,
   .nav-links a.nav-active {
-    color: var(--aws);
+    color: #ff9900;
     background: rgba(255,153,0,0.06);
   }
 
   body.light .nav-links {
     background: rgba(240,244,248,0.99);
-    border-left-color: rgba(0,0,0,0.1);
   }
 
   /* ── Sections ── */
