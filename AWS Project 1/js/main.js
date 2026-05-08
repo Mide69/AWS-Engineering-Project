@@ -33,8 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
     hamburger.classList.add('is-open');
     hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    // Keep hamburger above the panel so X is always clickable
-    hamburger.style.zIndex = '300';
   }
 
   function closeMenu() {
