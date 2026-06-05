@@ -134,7 +134,7 @@ See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for full deployment methods and [
 
 ## Certification Alignment
 
-Completing these projects builds hands-on experience directly relevant to:
+Completing these projects builds hands-on experience directly relevant to: Itoje Dollars Efe
 
 - AWS Certified Solutions Architect — Associate
 - AWS Certified Developer — Associate
