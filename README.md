@@ -13,7 +13,7 @@ A self-paced, project-based learning path for anyone who wants to build real AWS
 - Security automation, chaos experiments, and cost optimisation workflows
 
 ---
-ghjkjb
+
 ## Getting Started
 
 See [QUICK_START.md](QUICK_START.md) for environment setup (AWS CLI, billing alerts, prerequisites).
