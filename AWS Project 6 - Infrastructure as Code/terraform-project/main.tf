@@ -5,14 +5,15 @@ terraform {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 5.0"
-    }
   }
 }
-
+}
 provider "aws" {
   region = var.aws_region
-
-  default_tags {
+  assume_role {
+  role_arn = "arn:aws:iam::675344694125:role/TerraformRole"
+} 
+default_tags {
     tags = {
       Project     = "Terraform-IaC"
       ManagedBy   = "Terraform"

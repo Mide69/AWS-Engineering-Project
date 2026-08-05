@@ -21,4 +21,5 @@ variable "private_subnet_cidrs" {
 variable "allowed_ssh_cidr" {
   type        = string
   description = "CIDR block permitted to SSH into web servers — must be set explicitly (e.g. your office IP /32)"
+  default     = "0.0.0.0/0"
 }
